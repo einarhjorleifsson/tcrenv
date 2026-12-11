@@ -355,9 +355,33 @@ library(R.matlab)
 readMat('path/to/file') ## Matlab data files
 ```
 
-## Importing directly from tip-files
+## Creating an in-process database and connecting to parquet files
 
-We can read tip-files directly into R using the function `foreign::read.dbf`. I you have not installed the {foreign}-package before you have to install it first by running:
+In recent years there has been an intellectual stampede towards deriving fast and easy access to big data, data quite often hosted on the cloud. Although most fisheries data can not be considered big, the technique developed for big data can be used for medium sized data.
+
+Here we just provide a very short intro to this concept, using DuckDB as the database and then files hosted on a simple http-server as an example. We need to load (install them if you do not have them) the following libraries:
+
+```{r}
+library(duckdb)     # The main engine
+library(duckdbfs)   # A nice wrapper to open files
+```
+
+Connect to some internet files:
+
+```{r}
+station <- 
+  open_dataset("https://heima.hafro.is/~einarhj/datras/HH.parquet") |> 
+  glimpse()
+length <- 
+  open_dataset("https://heima.hafro.is/~einarhj/datras/HL.parquet") |> 
+  select(.id, latin, length, Sex, DevStage, n, cpue)
+```
+
+
+
+## Importing directly from DBF-files
+
+The Caribbean countries have used an old legacy database system from the 1980's where the data are stored as DBF-files. We can read tip-files directly into R using the function `foreign::read.dbf`. I you have not installed the {foreign}-package before you have to install it first by running:
 
 ```{r eval = FALSE}
 install.packages("foreign")

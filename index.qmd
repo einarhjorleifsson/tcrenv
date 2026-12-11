@@ -60,10 +60,12 @@ This is space in the making meaning that the content is **preliminary**.
 
 #### 2026-01-15 09:00 - 12:00  (Thursday)
 
-* [Data transformation 2 - second half](transformation2.qmd)
-* [Tidy dataframes](tidy.qmd)
+* Your datasets
+* Catch up
 
 #### 2026-01-16 09:00 - 12:00  (Friday)
 
-* [Functions](functions.qmd)
+* [tidy.qmd](Tidy dataframes)
+* [leaflet](leaflet.qmd)
+
 
